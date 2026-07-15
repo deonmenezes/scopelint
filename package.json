@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "check": "npm test && npm run build"
   },
   "engines": {
     "node": ">=20"
   }
 }
-
