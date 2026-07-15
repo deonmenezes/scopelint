@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="description" content="Map app data journeys and catch disclosure, consent, retention, and reviewer-note gaps before App Review." />
+    <meta property="og:title" content="ScopeLint — App data-flow preflight" />
+    <meta property="og:description" content="A private, local-first preflight for App Store data journeys." />
+    <meta property="og:type" content="website" />
+    <title>ScopeLint — App data-flow preflight</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="ScopeLint home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ScopeLint</span>
+      </a>
+      <p class="privacy-pill"><span aria-hidden="true"></span> Runs in your browser</p>
+    </header>
+
+    <main id="workspace">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="eyebrow">App Review data-flow preflight</div>
+        <h1 id="hero-title">Make every data journey<br /><em>reviewer-readable.</em></h1>
+        <p class="hero-copy">Model what your app collects, where it goes, and what users see. ScopeLint turns the gaps into a practical submission brief—without uploading your plan.</p>
+        <div class="signal-row" aria-label="ScopeLint capabilities">
+          <span>Disclosure</span><b>→</b><span>Consent</span><b>→</b><span>Retention</span><b>→</b><span>Review notes</span>
+        </div>
+      </section>
+
+      <section class="app-shell" aria-label="ScopeLint workspace">
+        <aside class="builder-panel">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div><h2>App profile</h2><p>Start with the surface reviewers meet.</p></div>
+          </div>
+
+          <label class="field-label" for="app-name">App name</label>
+          <input id="app-name" class="text-input" type="text" maxlength="60" placeholder="e.g. Pocket Stylist" autocomplete="off" />
+
+          <fieldset class="feature-fieldset">
+            <legend>What does it handle?</legend>
+            <div class="choice-grid">
+              <label><input type="checkbox" value="user-content" /><span><b>User content</b><small>Text, photos, audio</small></span></label>
+              <label><input type="checkbox" value="third-party-ai" /><span><b>Third-party AI</b><small>Hosted model providers</small></span></label>
+              <label><input type="checkbox" value="face-data" /><span><b>Face / selfie data</b><small>Images or derived traits</small></span></label>
+              <label><input type="checkbox" value="account-data" /><span><b>Account data</b><small>Email or identifiers</small></span></label>
+              <label><input type="checkbox" value="analytics" /><span><b>Analytics</b><small>Usage and diagnostics</small></span></label>
+              <label><input type="checkbox" value="location" /><span><b>Location</b><small>Precise or coarse</small></span></label>
+            </div>
+          </fieldset>
+
+          <button id="start-button" class="primary-button" type="button">Map data journeys <span aria-hidden="true">↗</span></button>
+          <p class="local-note">Your answers stay in this tab. Nothing is sent or stored remotely.</p>
+        </aside>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="panel-heading">
+            <span class="step-number inverted">02</span>
+            <div><h2>Submission brief</h2><p>Actionable gaps, not legal boilerplate.</p></div>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+            <h3>No journeys mapped yet</h3>
+            <p>Choose the data surfaces your app handles. Your review-ready flow map will appear here.</p>
+          </div>
+          <div id="results" class="results-content" hidden></div>
+        </section>
+      </section>
+
+      <section class="trust-strip" aria-label="Privacy principles">
+        <div><strong>01</strong><span><b>Local-first</b><small>No account or upload</small></span></div>
+        <div><strong>02</strong><span><b>Flow-specific</b><small>Every data path explained</small></span></div>
+        <div><strong>03</strong><span><b>Review-oriented</b><small>Copyable submission notes</small></span></div>
+      </section>
+    </main>
+
+    <footer><p>ScopeLint is a planning aid, not legal advice. Always verify current platform requirements.</p></footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+
